@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediLife · premium pharmacy</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Font (Inter) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f9f4;
+      color: #1e2a1e;
+      transition: background 0.3s, color 0.2s;
+    }
+
+    /* dark mode */
+    body.dark {
+      background: #121812;
+      color: #e0f0e0;
+    }
+    body.dark .navbar,
+    body.dark .footer {
+      background: #1a2a1a;
+      color: #d4ecd4;
+    }
+    body.dark .card {
+      background: #1f2a1f;
+      color: #d4ecd4;
+      box-shadow: 0 8px 20px rgba(0,20,0,0.6);
+    }
+    body.dark .search-bar {
+      background: #2a3a2a;
+      color: #e0f0e0;
+    }
+    body.dark .pill-tag {
+      background: #2d4a2d;
+      color: #b8e6b8;
+    }
+    body.dark .section-title {
+      color: #b8e6b8;
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* scroll smooth */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ===== NAV ===== */
+    .navbar {
+      background: white;
+      padding: 16px 0;
+      box-shadow: 0 4px 12px rgba(0,40,0,0.04);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background 0.2s;
+    }
+    .nav-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #0b5e2e;
+    }
+    .logo i {
+      font-size: 32px;
+      color: #0f7a3a;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-weight: 600;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #1e3a1e;
+      transition: 0.2s;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a:hover {
+      color: #0f7a3a;
+      transform: translateY(-1px);
+    }
+    body.dark .nav-links a {
+      color: #c8e6c8;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .nav-actions i {
+      font-size: 22px;
+      cursor: pointer;
+      color: #1e4a1e;
+      transition: 0.2s;
+    }
+    .nav-actions i:hover {
+      color: #0f7a3a;
+    }
+    body.dark .nav-actions i {
+      color: #c8e6c8;
+    }
+
+    /* search */
+    .search-bar {
+      background: #f0f8f0;
+      padding: 10px 18px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 260px;
+      transition: 0.2s;
+      border: 1px solid #c0e0c0;
+    }
+    .search-bar i {
+      color: #2b6e2b;
+    }
+    .search-bar input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 15px;
+    }
+    body.dark .search-bar input {
+      color: #e0f0e0;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(145deg, #e2f5e2, #c6e6c6);
+      border-radius: 48px;
+      padding: 50px 40px;
+      margin: 32px 0 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hero h1 {
+      font-size: 44px;
+      font-weight: 800;
+      color: #0a4a1a;
+    }
+    .hero p {
+      font-size: 18px;
+      margin: 14px 0 24px;
+      color: #1f4a1f;
+    }
+    .hero-btn {
+      background: #0f7a3a;
+      color: white;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 16px rgba(15,122,58,0.2);
+    }
+    .hero-btn:hover {
+      background: #0b662f;
+      transform: scale(1.02);
+    }
+    .hero-img {
+      font-size: 96px;
+      color: #0b5e2e;
+    }
+
+    /* ===== cards section ===== */
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 42px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 32px;
+      padding: 24px 16px;
+      box-shadow: 0 8px 24px rgba(0,30,0,0.04);
+      transition: 0.25s ease;
+      text-align: center;
+      border: 1px solid #e0f0e0;
+      cursor: default;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 36px rgba(15,122,58,0.08);
+    }
+    .card i {
+      font-size: 40px;
+      color: #0f7a3a;
+      margin-bottom: 10px;
+    }
+    .card h4 {
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .card p {
+      font-size: 14px;
+      color: #3d5a3d;
+    }
+    body.dark .card p {
+      color: #b0d0b0;
+    }
+
+    /* medicine cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 28px;
+      margin: 20px 0 30px;
+    }
+    .product-card {
+      background: white;
+      border-radius: 28px;
+      padding: 20px 14px;
+      box-shadow: 0 4px 12px rgba(0,30,0,0.02);
+      border: 1px solid #e6f0e6;
+      transition: 0.2s;
+      text-align: center;
+    }
+    .product-card:hover {
+      transform: scale(1.01);
+      border-color: #7fb87f;
+    }
+    .product-card img {
+      font-size: 52px;
+      color: #0f7a3a;
+    }
+    .product-card h5 {
+      font-size: 17px;
+      margin: 8px 0 4px;
+    }
+    .product-card .price {
+      font-weight: 700;
+      color: #0b5e2e;
+      font-size: 18px;
+    }
+    .product-card .old-price {
+      text-decoration: line-through;
+      color: #7b8f7b;
+      font-size: 14px;
+      margin-left: 8px;
+    }
+    .pill-tag {
+      background: #e6f5e6;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+      margin: 6px 0;
+    }
+    .btn-add {
+      background: #0f7a3a;
+      border: none;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      margin-top: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-add:hover {
+      background: #0b662f;
+    }
+
+    /* special banners */
+    .offer-banner {
+      background: #d9f0d9;
+      border-radius: 28px;
+      padding: 28px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin: 30px 0;
+    }
+    .offer-banner h3 {
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .offer-banner span {
+      background: #0f7a3a;
+      color: white;
+      padding: 8px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+    }
+
+    /* map placeholder */
+    .map-card {
+      background: #d4e8d4;
+      border-radius: 32px;
+      padding: 24px;
+      margin: 30px 0;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .map-card iframe {
+      border-radius: 24px;
+      width: 100%;
+      max-width: 400px;
+      height: 180px;
+      border: 0;
+      filter: invert(0.05);
+    }
+
+    /* footer */
+    .footer {
+      background: white;
+      padding: 40px 0 24px;
+      margin-top: 50px;
+      border-radius: 48px 48px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+      gap: 30px;
+    }
+    .footer h5 {
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+    .footer a {
+      display: block;
+      color: #1e4a1e;
+      text-decoration: none;
+      margin: 6px 0;
+    }
+    body.dark .footer a {
+      color: #b8d6b8;
+    }
+    .footer-news {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .footer-news input {
+      padding: 10px 14px;
+      border-radius: 40px;
+      border: 1px solid #b0d0b0;
+      flex:1;
+      background: #f4fcf4;
+    }
+    .footer-news button {
+      background: #0f7a3a;
+      border: none;
+      color: white;
+      padding: 0 22px;
+      border-radius: 40px;
+      font-weight: 600;
+    }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      color: white;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.3);
+      z-index: 200;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+    }
+
+    /* dark toggle */
+    .dark-toggle {
+      background: #d0e4d0;
+      border-radius: 30px;
+      padding: 6px 12px;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 30px; }
+      .nav-flex { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <!-- WHATSAPP FLOAT -->
+  <div class="whatsapp-float" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </div>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="container nav-flex">
+      <div class="logo">
+        <i class="fas fa-pills"></i> MediLife
+      </div>
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search medicines, categories...">
+        <i class="fas fa-microphone" style="color:#2b6e2b;"></i>
+      </div>
+      <div class="nav-links">
+        <a href="#home"><i class="fas fa-home"></i> Home</a>
+        <a href="#medicines"><i class="fas fa-capsules"></i> Medicines</a>
+        <a href="#categories"><i class="fas fa-tags"></i> Categories</a>
+        <a href="#offers"><i class="fas fa-percent"></i> Offers</a>
+        <a href="#contact"><i class="fas fa-phone-alt"></i> Contact</a>
+      </div>
+      <div class="nav-actions">
+        <i class="fas fa-heart" title="Wishlist"></i>
+        <i class="fas fa-shopping-cart" title="Cart"></i>
+        <button class="dark-toggle" id="darkToggle"><i class="fas fa-moon"></i></button>
+        <i class="fas fa-user-circle" style="font-size:28px;"></i>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- HOME / HERO -->
+    <section id="home" class="hero">
+      <div>
+        <h1>Your health, <br>our priority.</h1>
+        <p><i class="fas fa-check-circle" style="color:#0f7a3a;"></i> Order medicines & healthcare products</p>
+        <button class="hero-btn"><i class="fas fa-prescription"></i> Upload Prescription</button>
+        <div style="margin-top:20px; display:flex; gap:20px; flex-wrap:wrap;">
+          <span><i class="fas fa-truck"></i> Fast delivery</span>
+          <span><i class="fas fa-shield-alt"></i> 100% genuine</span>
+          <span><i class="fas fa-clock"></i> 24/7 support</span>
+        </div>
+      </div>
+      <div class="hero-img">
+        <i class="fas fa-hand-holding-medical"></i>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="categories">
+      <div class="section-title"><i class="fas fa-tags" style="color:#0f7a3a;"></i> Categories</div>
+      <div class="card-grid">
+        <div class="card"><i class="fas fa-capsules"></i><h4>Tablets</h4><p>500+ items</p></div>
+        <div class="card"><i class="fas fa-syringe"></i><h4>Injections</h4><p>120+ items</p></div>
+        <div class="card"><i class="fas fa-baby"></i><h4>Baby care</h4><p>90+ items</p></div>
+        <div class="card"><i class="fas fa-heartbeat"></i><h4>Cardiac</h4><p>60+ items</p></div>
+        <div class="card"><i class="fas fa-bone"></i><h4>Ortho</h4><p>45+ items</p></div>
+        <div class="card"><i class="fas fa-eye"></i><h4>Eye care</h4><p>30+ items</p></div>
+      </div>
+    </section>
+
+    <!-- MEDICINES -->
+    <section id="medicines">
+      <div class="section-title"><i class="fas fa-capsules"></i> Popular Medicines</div>
+      <div class="product-grid">
+        <div class="product-card"><i class="fas fa-tablets"></i><h5>Paracetamol</h5><span class="pill-tag">Pain relief</span><div class="price">₹48 <span class="old-price">₹65</span></div><button class="btn-add"><i class="fas fa-cart-plus"></i> Add</button></div>
+        <div class="product-card"><i class="fas fa-pills"></i><h5>Cetrizine</h5><span class="pill-tag">Allergy</span><div class="price">₹32 <span class="old-price">₹50</span></div><button class="btn-add"><i class="fas fa-cart-plus"></i> Add</button></div>
+        <div class="product-card"><i class="fas fa-capsules"></i><h5>Amoxicillin</h5><span class="pill-tag">Antibiotic</span><div class="price">₹120 <span class="old-price">₹150</span></div><button class="btn-add"><i class="fas fa-cart-plus"></i> Add</button></div>
+        <div class="product-card"><i class="fas fa-syringe"></i><h5>Insulin</h5><span class="pill-tag">Diabetes</span><div class="price">₹220 <span class="old-price">₹270</span></div><button class="btn-add"><i class="fas fa-cart-plus"></i> Add</button></div>
+      </div>
+    </section>
+
+    <!-- OFFERS -->
+    <section id="offers">
+      <div class="offer-banner">
+        <div><h3><i class="fas fa-gift"></i> Festive offer</h3><p>Use code <strong>MEDI10</strong> get 10% off</p></div>
+        <span>20% OFF</span>
+      </div>
+      <div class="offer-banner" style="background:#c8e0c8;">
+        <div><h3><i class="fas fa-prescription"></i> Upload prescription</h3><p>Get extra 5% discount</p></div>
+        <span><i class="fas fa-upload"></i> Upload now</span>
+      </div>
+    </section>
+
+    <!-- PRESCRIPTION UPLOAD CARD -->
+    <div style="background:#e3f0e3; border-radius: 32px; padding:28px; margin:30px 0; display:flex; gap:24px; flex-wrap:wrap; align-items:center;">
+      <div><i class="fas fa-file-prescription" style="font-size:48px; color:#0f7a3a;"></i></div>
+      <div style="flex:1"><h4>Upload your prescription</h4><p>Our pharmacists will verify & deliver</p></div>
+      <button class="hero-btn" style="padding:12px 32px;"><i class="fas fa-cloud-upload-alt"></i> Upload</button>
+    </div>
+
+    <!-- DOCTOR CONSULTATION -->
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; padding:24px 32px;">
+      <div><i class="fas fa-user-md" style="font-size:40px;"></i> <strong>Doctor consultation</strong> <span style="margin-left:12px;">Chat with experts</span></div>
+      <button class="btn-add" style="padding:12px 28px;">Consult now</button>
+    </div>
+
+    <!-- ORDER TRACKING & PAYMENT -->
+    <div style="display:flex; flex-wrap:wrap; gap:18px; margin:20px 0;">
+      <div class="card" style="flex:1;"><i class="fas fa-box"></i> <h4>Order tracking</h4><p>Real-time status</p></div>
+      <div class="card" style="flex:1;"><i class="fas fa-credit-card"></i> <h4>Online payment</h4><p>UPI, cards, wallet</p></div>
+      <div class="card" style="flex:1;"><i class="fas fa-truck-fast"></i> <h4>Fast delivery</h4><p>Same-day dispatch</p></div>
+    </div>
+
+    <!-- GOOGLE MAPS creative -->
+    <div class="map-card">
+      <div><i class="fas fa-map-pin" style="font-size:32px; color:#0f7a3a;"></i> <strong>Find our store</strong><br><span style="font-size:14px;">MediLife, Health City</span></div>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509416!2d144.9537353153167!3d-37.81627997975159!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad65d5df1f5a6d3%3A0x5045675218ce6e0!2sMelbourne%20VIC%2C%20Australia!5e0!3m2!1sen!2sin!4v1645000000000"></iframe>
+    </div>
+
+    <!-- CONTACT -->
+    <section id="contact" style="background:#e4f0e4; border-radius: 32px; padding:30px; margin: 30px 0;">
+      <div style="display:flex; flex-wrap:wrap; gap:28px; align-items:center;">
+        <div><i class="fas fa-phone-alt" style="font-size:36px; color:#0f7a3a;"></i> <h4>Contact</h4><p>+91 98765 43210</p><p>support@medilife.com</p></div>
+        <div><i class="fab fa-whatsapp" style="font-size:36px; color:#25D366;"></i> <h4>WhatsApp</h4><p>Chat with us</p></div>
+        <div style="flex:1;"><i class="fas fa-envelope"></i> Newsletter <div class="footer-news"><input placeholder="your@email"><button>Subscribe</button></div></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h5><i class="fas fa-pills"></i> MediLife</h5><p>Premium pharmacy</p></div>
+        <div><h5>Quick</h5><a href="#">Medicines</a><a href="#">Categories</a><a href="#">Offers</a></div>
+        <div><h5>Support</h5><a href="#">Prescription</a><a href="#">Order tracking</a><a href="#">Contact</a></div>
+        <div><h5>Follow</h5><a href="#"><i class="fab fa-facebook"></i> Facebook</a><a href="#"><i class="fab fa-instagram"></i> Instagram</a></div>
+      </div>
+      <div style="margin-top:30px; border-top:1px solid #c0dcc0; padding-top:24px; text-align:center; font-size:14px;">
+        <i class="fas fa-shield-alt"></i> Secure checkout · <i class="fas fa-lock"></i> 100% genuine · © 2026 MediLife
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Dark mode toggle
+    const toggle = document.getElementById('darkToggle');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      toggle.innerHTML = document.body.classList.contains('dark') ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    });
+
+    // simple product add feedback
+    document.querySelectorAll('.btn-add').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const original = this.innerHTML;
+        this.innerHTML = '<i class="fas fa-check"></i> Added';
+        this.style.background = '#1f7a3a';
+        setTimeout(() => {
+          this.innerHTML = original;
+          this.style.background = '#0f7a3a';
+        }, 1500);
+      });
+    });
+
+    // wishlist heart
+    document.querySelector('.nav-actions .fa-heart')?.addEventListener('click', function() {
+      this.style.color = '#d43f3f';
+      setTimeout(() => this.style.color = '', 400);
+    });
+
+    // upload prescription
+    document.querySelector('.hero-btn')?.addEventListener('click', function() {
+      alert('📄 Prescription upload feature (Firebase ready)');
+    });
+    document.querySelector('.offer-banner span:last-child')?.addEventListener('click', function() {
+      alert('📤 Upload your prescription for extra discount');
+    });
+
+    // WhatsApp click
+    document.querySelector('.whatsapp-float')?.addEventListener('click', function() {
+      window.open('https://wa.me/919876543210', '_blank');
+    });
+
+    console.log('MediLife · premium pharmacy UI with all features');
+  </script>
+</body>
+</html>
